@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyScreen - Learn & Master</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #141420;
+            --surface2: #1a1a2e;
+            --surface3: #1e1e35;
+            --gold: #f0c040;
+            --platinum: #a0d0f0;
+            --diamond: #80e0ff;
+            --heroic: #ff6b9d;
+            --master: #ff4444;
+            --grandmaster: #ffd700;
+            --bronze: #cd7f32;
+            --accent: #6c5ce7;
+            --accent2: #a29bfe;
+            --text: #e0e0e0;
+            --text2: #b0b0c0;
+            --green: #00e676;
+            --red: #ff4757;
+            --blue: #4da6ff;
+            --orange: #ff8c42;
+            --border: #2a2a40;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp 12s infinite ease-in;
+            background: var(--accent);
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) scale(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .login-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 48px 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 440px;
+            width: 100%;
+            animation: slideUp 0.6s ease;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .login-card .logo {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+        .login-card h1 {
+            font-size: 2.2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent2), #fd79a8, var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+            letter-spacing: -1px;
+        }
+        .login-card .tagline {
+            color: var(--text2);
+            margin-bottom: 28px;
+            font-size: 0.95em;
+        }
+        .google-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #fff;
+            color: #333;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.3px;
+        }
+        .google-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+            background: #f8f8f8;
+        }
+        .google-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+        .login-card .skip-hint {
+            margin-top: 16px;
+            font-size: 0.78em;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .login-card .skip-hint:hover {
+            color: var(--accent2);
+        }
+        .dashboard {
+            display: none;
+        }
+        .dashboard.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        .setup-page {
+            display: none;
+        }
+        .setup-page.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .setup-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        .setup-card h2 {
+            margin-bottom: 24px;
+            font-size: 1.5em;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        .header .logo-small {
+            font-size: 1.6em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent2), #fd79a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #fff;
+        }
+        .header .rank-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+        }
+        .rank-bronze {
+            background: #3d2817;
+            color: var(--bronze);
+            border: 1px solid var(--bronze);
+        }
+        .rank-silver {
+            background: #2a2a30;
+            color: #c0c0c0;
+            border: 1px solid #c0c0c0;
+        }
+        .rank-gold {
+            background: #2a2210;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+        .rank-platinum {
+            background: #1a2830;
+            color: var(--platinum);
+            border: 1px solid var(--platinum);
+        }
+        .rank-diamond {
+            background: #0a2030;
+            color: var(--diamond);
+            border: 1px solid var(--diamond);
+        }
+        .rank-heroic {
+            background: #2a1020;
+            color: var(--heroic);
+            border: 1px solid var(--heroic);
+        }
+        .rank-master {
+            background: #2a1010;
+            color: var(--master);
+            border: 1px solid var(--master);
+        }
+        .rank-grandmaster {
+            background: #2a2000;
+            color: var(--grandmaster);
+            border: 1px solid var(--grandmaster);
+            animation: glowBadge 2s infinite;
+        }
+        @keyframes glowBadge {
+            0%,
+            100% {
+                box-shadow: 0 0 10px var(--grandmaster);
+            }
+            50% {
+                box-shadow: 0 0 30px var(--grandmaster), 0 0 60px #ffd70055;
+            }
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text2);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .nav-tab:hover {
+            border-color: var(--accent);
+            color: #fff;
+            background: var(--surface3);
+        }
+        .nav-tab.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px rgba(108, 92, 231, 0.4);
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+        .card h2 {
+            font-size: 1.3em;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        .card h3 {
+            font-size: 1.05em;
+            margin-bottom: 10px;
+            color: var(--text2);
+        }
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+        .select-card {
+            background: var(--surface2);
+            border: 2px solid transparent;
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        .select-card:hover {
+            border-color: var(--accent);
+            background: var(--surface3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        .select-card.selected {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+        }
+        .select-card .icon {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .progress-wrap {
+            margin: 12px 0;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        .progress-bar {
+            height: 12px;
+            border-radius: 6px;
+            background: var(--surface3);
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.6s ease;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+        }
+        .question-box {
+            background: var(--surface2);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            margin: 12px 0;
+            border-left: 4px solid var(--accent);
+        }
+        .question-box .q-text {
+            font-size: 1.05em;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 16px;
+            margin: 6px 0;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface3);
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95em;
+        }
+        .option-btn:hover {
+            border-color: var(--accent);
+            background: #252540;
+        }
+        .option-btn.correct {
+            border-color: var(--green) !important;
+            background: #0a3020 !important;
+            color: var(--green) !important;
+        }
+        .option-btn.wrong {
+            border-color: var(--red) !important;
+            background: #301020 !important;
+            color: var(--red) !important;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-weight: 700;
+            font-size: 0.95em;
+        }
+        .calc-display {
+            background: #000;
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            font-size: 2em;
+            text-align: right;
+            font-family: 'Courier New', monospace;
+            min-height: 70px;
+            word-break: break-all;
+            margin-bottom: 12px;
+            color: #0f0;
+            border: 1px solid #333;
+        }
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        .calc-btn {
+            padding: 16px 8px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: var(--transition);
+        }
+        .calc-btn:hover {
+            background: var(--surface3);
+            border-color: var(--accent);
+        }
+        .calc-btn.op {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .calc-btn.equals {
+            background: var(--green);
+            color: #000;
+            font-weight: 800;
+        }
+        .calc-btn.clear {
+            background: var(--red);
+            color: #fff;
+        }
+        .math-game-area {
+            text-align: center;
+        }
+        .math-question {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin: 20px 0;
+            letter-spacing: 2px;
+        }
+        .math-input {
+            padding: 14px 20px;
+            font-size: 1.3em;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            background: var(--surface2);
+            color: #fff;
+            text-align: center;
+            width: 160px;
+            outline: none;
+            transition: var(--transition);
+        }
+        .math-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(108, 92, 231, 0.3);
+        }
+        .math-score {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        .notes-content {
+            background: var(--surface2);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+            line-height: 1.8;
+            font-size: 0.95em;
+            white-space: pre-wrap;
+        }
+        .notes-content h4 {
+            color: var(--accent2);
+            margin-top: 16px;
+            margin-bottom: 6px;
+        }
+        .chat-area {
+            background: var(--surface2);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            min-height: 250px;
+        }
+        .chat-msg {
+            margin: 8px 0;
+            padding: 10px 14px;
+            border-radius: 16px;
+            max-width: 85%;
+            animation: fadeIn 0.3s ease;
+        }
+        .chat-msg.user {
+            background: var(--accent);
+            color: #fff;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-msg.ai {
+            background: var(--surface3);
+            color: var(--text);
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+            border: 1px solid var(--border);
+        }
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+        }
+        .chat-input-row input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: #fff;
+            outline: none;
+            font-size: 0.95em;
+        }
+        .chat-input-row button {
+            padding: 12px 24px;
+            border-radius: 25px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .chat-input-row button:hover {
+            background: #7c6cf0;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .badge-count {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 700;
+        }
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95em;
+            transition: var(--transition);
+        }
+        .btn-primary:hover {
+            background: #7c6cf0;
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+        .btn-next {
+            background: var(--green);
+            color: #000;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1em;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+        .btn-next:hover {
+            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.4);
+        }
+
+        /* Virtual Lab Styles */
+        .lab-canvas-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 2px solid var(--border);
+        }
+        .lab-canvas-container canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .lab-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 16px;
+        }
+        .lab-slider-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text2);
+            font-size: 0.85em;
+        }
+        .lab-slider-group input[type="range"] {
+            width: 120px;
+            accent-color: var(--accent);
+        }
+        .lab-info-panel {
+            background: var(--surface2);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-top: 12px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        .lab-info-panel .highlight {
+            color: var(--accent2);
+            font-weight: 700;
+        }
+        .pyq-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .pyq-tab {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text2);
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .pyq-tab:hover,
+        .pyq-tab.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .chapter-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .chapter-item {
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9em;
+        }
+        .chapter-item:hover {
+            border-color: var(--accent);
+            background: var(--surface3);
+        }
+        @media (max-width: 768px) {
+            .selection-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .calc-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-tabs {
+                justify-content: center;
+            }
+            .math-question {
+                font-size: 1.6em;
+            }
+            .chapter-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- LOGIN PAGE -->
+    <div class="login-page" id="loginPage">
+        <div class="login-card">
+            <div class="logo">📚</div>
+            <h1>StudyScreen</h1>
+            <p class="tagline">Your Ultimate Learning Platform</p>
+            <button class="google-btn" onclick="handleGoogleLogin()">
+                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Sign in with Google
+            </button>
+            <p class="skip-hint" onclick="quickLogin()">🔑 Skip & enter as Guest</p>
+        </div>
+    </div>
+
+    <!-- CLASS SELECTION PAGE -->
+    <div class="setup-page" id="classSelectPage">
+        <div class="setup-card">
+            <h2>📋 Choose Your Class</h2>
+            <p style="color:var(--text2);margin-bottom:20px;">Step 1: Select your class to get started</p>
+            <div class="selection-grid">
+                <div class="select-card" data-value="10" onclick="selectClass('10',this)"><span class="icon">🏫</span>Class 10</div>
+                <div class="select-card" data-value="11" onclick="selectClass('11',this)"><span class="icon">🎓</span>Class 11</div>
+                <div class="select-card" data-value="12" onclick="selectClass('12',this)"><span class="icon">🎓</span>Class 12</div>
+            </div>
+            <p style="color:var(--text2);margin-top:12px;">Selected: <strong id="setupClassLabel">None</strong></p>
+            <button class="btn-next" id="btnToStream" onclick="goToStreamSelection()" disabled>Next ➤</button>
+        </div>
+    </div>
+
+    <!-- STREAM SELECTION PAGE (only for 11/12) -->
+    <div class="setup-page" id="streamSelectPage">
+        <div class="setup-card">
+            <h2>📚 Choose Your Stream</h2>
+            <p style="color:var(--text2);margin-bottom:20px;">Step 2: Select your stream (Class <span id="streamClassLabel"></span>)</p>
+            <div class="selection-grid" id="streamGrid">
+                <div class="select-card" data-value="science" onclick="selectStream('science',this)"><span class="icon">🔬</span>Science</div>
+                <div class="select-card" data-value="commerce" onclick="selectStream('commerce',this)"><span class="icon">💼</span>Commerce</div>
+                <div class="select-card" data-value="arts" onclick="selectStream('arts',this)"><span class="icon">🎨</span>Arts</div>
+            </div>
+            <p style="color:var(--text2);margin-top:12px;">Selected: <strong id="setupStreamLabel">None</strong></p>
+            <button class="btn-next" id="btnToDashboard" onclick="goToDashboard()" disabled>Start Learning! 🚀</button>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div class="dashboard" id="dashboard">
+        <div class="header">
+            <div><span class="logo-small">📚 StudyScreen</span> <small style="color:var(--text2);">| Class <span id="headerClass"></span> <span id="headerStream"></span></small></div>
+            <div class="user-info">
+                <span id="userNameDisplay">Student</span>
+                <div class="avatar" id="userAvatar">S</div>
+                <span class="rank-badge rank-bronze" id="rankBadge">🟤 Bronze</span>
+                <span class="badge-count" id="totalSolved">0 Solved</span>
+                <button class="btn-primary" style="padding:8px 16px;font-size:0.8em;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+        <div class="nav-tabs" id="navTabs">
+            <button class="nav-tab active" data-tab="tab-questions">📝 Questions</button>
+            <button class="nav-tab" data-tab="tab-notes">📒 Notes</button>
+            <button class="nav-tab" data-tab="tab-course">🎯 Course Prep</button>
+            <button class="nav-tab" data-tab="tab-ai">🤖 AI Assistant</button>
+            <button class="nav-tab" data-tab="tab-calculator">🧮 Calculator</button>
+            <button class="nav-tab" data-tab="tab-mathgame">🎮 Math Game</button>
+            <button class="nav-tab" data-tab="tab-lab">🔬 Virtual Lab</button>
+        </div>
+        <div class="tab-content" id="tab-questions">
+            <div class="card">
+                <h2>📝 Practice Questions</h2>
+                <p style="color:var(--text2)">Answer questions to climb the ranks!</p>
+                <div id="questionContainer" class="mt-16">
+                    <p style="color:var(--text2)">Questions loaded based on your class and stream.</p>
+                </div>
+                <div class="mt-16" id="questionNav" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+            </div>
+        </div>
+        <div class="tab-content hidden" id="tab-notes">
+            <div class="card">
+                <h2>📒 Deep Study Notes</h2>
+                <p style="color:var(--text2)">Comprehensive notes for every subject and chapter.</p>
+                <div id="notesSubjectSelect" class="selection-grid mb-16"></div>
+                <div class="chapter-list mb-16" id="notesChapterList"></div>
+                <div class="notes-content" id="notesContent">
+                    <p style="color:var(--text2)">Select a subject above to view detailed notes.</p>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content hidden" id="tab-course">
+            <div class="card">
+                <h2>🎯 Competitive Exam Preparation</h2>
+                <p style="color:var(--text2)">Choose your target exam for deep content, PYQs, and strategy.</p>
+                <div class="selection-grid mb-16" id="courseSelectionGrid">
+                    <div class="select-card" data-value="IITJEE" onclick="selectTargetCourse('IITJEE',this)"><span class="icon">🏗️</span>IIT-JEE</div>
+                    <div class="select-card" data-value="NEET" onclick="selectTargetCourse('NEET',this)"><span class="icon">🩺</span>NEET</div>
+                    <div class="select-card" data-value="UPSC" onclick="selectTargetCourse('UPSC',this)"><span class="icon">🏛️</span>UPSC</div>
+                    <div class="select-card" data-value="IAT" onclick="selectTargetCourse('IAT',this)"><span class="icon">🚀</span>IAT</div>
+                </div>
+                <div id="courseContent" class="hidden">
+                    <div class="pyq-tabs" id="courseTabs">
+                        <button class="pyq-tab active" data-ctab="overview">Overview</button>
+                        <button class="pyq-tab" data-ctab="syllabus">Syllabus</button>
+                        <button class="pyq-tab" data-ctab="pyqs">PYQs</button>
+                        <button class="pyq-tab" data-ctab="strategy">Strategy</button>
+                        <button class="pyq-tab" data-ctab="books">Books</button>
+                    </div>
+                    <div class="notes-content" id="courseDetailContent" style="max-height:400px;">
+                        <p style="color:var(--text2)">Select an exam to see detailed content.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content hidden" id="tab-ai">
+            <div class="card">
+                <h2>🤖 Ultra-Advanced AI Assistant</h2>
+                <p style="color:var(--text2)">Ask me anything — concepts, doubts, PYQs, strategies!</p>
+                <div class="chat-area" id="chatArea">
+                    <div class="chat-msg ai">👋 नमस्ते! मैं StudyScreen का Ultra-Advanced AI Assistant हूँ। मैं IIT-JEE, NEET, UPSC, IAT और सभी subjects में expert-level मदद कर सकता हूँ। आप जो भी पूछना चाहें — concepts, PYQs, problem solving, exam strategy — बेझिझक पूछिए! 📚✨</div>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" id="chatInput" placeholder="कुछ भी पूछें..." onkeydown="if(event.key==='Enter')sendChat()">
+                    <button onclick="sendChat()">भेजें ➤</button>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content hidden" id="tab-calculator">
+            <div class="card">
+                <h2>🧮 Scientific Calculator</h2>
+                <div class="calc-display" id="calcDisplay">0</div>
+                <div class="calc-buttons" id="calcButtons">
+                    <button class="calc-btn clear" onclick="calcClear()">AC</button>
+                    <button class="calc-btn" onclick="calcInput('(')">(</button>
+                    <button class="calc-btn" onclick="calcInput(')')">)</button>
+                    <button class="calc-btn op" onclick="calcInput('/')">÷</button>
+                    <button class="calc-btn op" onclick="calcInput('*')">×</button>
+                    <button class="calc-btn" onclick="calcInput('7')">7</button>
+                    <button class="calc-btn" onclick="calcInput('8')">8</button>
+                    <button class="calc-btn" onclick="calcInput('9')">9</button>
+                    <button class="calc-btn op" onclick="calcInput('-')">−</button>
+                    <button class="calc-btn" onclick="calcInput('sqrt(')">√</button>
+                    <button class="calc-btn" onclick="calcInput('4')">4</button>
+                    <button class="calc-btn" onclick="calcInput('5')">5</button>
+                    <button class="calc-btn" onclick="calcInput('6')">6</button>
+                    <button class="calc-btn op" onclick="calcInput('+')">+</button>
+                    <button class="calc-btn" onclick="calcInput('**')">^</button>
+                    <button class="calc-btn" onclick="calcInput('1')">1</button>
+                    <button class="calc-btn" onclick="calcInput('2')">2</button>
+                    <button class="calc-btn" onclick="calcInput('3')">3</button>
+                    <button class="calc-btn equals" onclick="calcEvaluate()">=</button>
+                    <button class="calc-btn" onclick="calcInput('log(')">log</button>
+                    <button class="calc-btn" onclick="calcInput('0')">0</button>
+                    <button class="calc-btn" onclick="calcInput('.')">.</button>
+                    <button class="calc-btn" onclick="calcInput('sin(')">sin</button>
+                    <button class="calc-btn" onclick="calcInput('cos(')">cos</button>
+                    <button class="calc-btn" onclick="calcInput('tan(')">tan</button>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content hidden" id="tab-mathgame">
+            <div class="card math-game-area">
+                <h2>🎮 Math Game</h2>
+                <p style="color:var(--text2)">Choose a category and solve as many as you can!</p>
+                <div class="selection-grid mb-16" style="justify-content:center;">
+                    <button class="select-card" onclick="startMathGame('algebra')"><span class="icon">📐</span>Algebra</button>
+                    <button class="select-card" onclick="startMathGame('integration')"><span class="icon">∫</span>Integration</button>
+                    <button class="select-card" onclick="startMathGame('differentiation')"><span class="icon">∂</span>Differentiation</button>
+                    <button class="select-card" onclick="startMathGame('arithmetic')"><span class="icon">➕</span>Arithmetic</button>
+                </div>
+                <div id="mathGameArea" class="hidden">
+                    <p style="color:var(--accent2);font-weight:700;" id="mathGameCategory"></p>
+                    <div class="math-question" id="mathQuestion">--</div>
+                    <input type="text" class="math-input" id="mathAnswer" placeholder="Your answer" onkeydown="if(event.key==='Enter')checkMathAnswer()">
+                    <br>
+                    <button class="btn-primary mt-8" onclick="checkMathAnswer()">Submit</button>
+                    <button class="btn-primary mt-8" style="background:#555;margin-left:8px;" onclick="newMathQuestion()">Skip</button>
+                    <div class="math-score mt-16">Score: <strong id="mathScore">0</strong> | Streak: <strong id="mathStreak">0</strong>🔥</div>
+                    <p id="mathFeedback" style="font-weight:700;margin-top:8px;"></p>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content hidden" id="tab-lab">
+            <div class="card">
+                <h2>🔬 Virtual Science Lab</h2>
+                <p style="color:var(--text2)">Interactive Physics & Chemistry experiments!</p>
+                <div class="selection-grid mb-16" id="labExperimentSelect">
+                    <button class="select-card" onclick="startLabExperiment('photoelectric')"><span class="icon">⚡</span>Photoelectric</button>
+                    <button class="select-card" onclick="startLabExperiment('wave')"><span class="icon">🌊</span>Waves</button>
+                    <button class="select-card" onclick="startLabExperiment('projectile')"><span class="icon">🎯</span>Projectile</button>
+                    <button class="select-card" onclick="startLabExperiment('pendulum')"><span class="icon">🕰️</span>Pendulum</button>
+                    <button class="select-card" onclick="startLabExperiment('titration')"><span class="icon">🧪</span>Titration</button>
+                    <button class="select-card" onclick="startLabExperiment('electrolysis')"><span class="icon">🔋</span>Electrolysis</button>
+                </div>
+                <div id="labExperimentContainer" class="hidden">
+                    <h3 id="labExperimentTitle" style="color:var(--accent2);text-align:center;margin-bottom:12px;"></h3>
+                    <div class="lab-canvas-container"><canvas id="labCanvas" width="700" height="400"></canvas></div>
+                    <div class="lab-controls" id="labControls"></div>
+                    <div class="lab-info-panel" id="labInfoPanel"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== APP STATE ====================
+        const state = {
+            loggedIn: false,
+            userName: 'Student',
+            userEmail: '',
+            selectedClass: null,
+            selectedStream: null,
+            targetCourse: null,
+            currentCourseTab: 'overview',
+            totalCorrect: 0,
+            currentQIndex: 0,
+            questionsAnswered: {},
+            mathGameCategory: null,
+            mathScore: 0,
+            mathStreak: 0,
+            currentMathAnswer: null,
+            calcExpression: '',
+            activeTab: 'tab-questions',
+            chatHistory: [],
+            labActiveExperiment: null,
+            labAnimationId: null,
+            labParams: {},
+            notesSubject: null,
+            notesChapter: null,
+        };
+
+        function loadState() {
+            const saved = localStorage.getItem('studyscreen_v4_state');
+            if (saved) {
+                try { Object.assign(state, JSON.parse(saved)); } catch (e) {}
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('studyscreen_v4_state', JSON.stringify(state));
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.width = p.style.height = (Math.random() * 6 + 2) + 'px';
+                p.style.animationDuration = (Math.random() * 15 + 8) + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                p.style.background = ['#6c5ce7', '#a29bfe', '#fd79a8', '#4da6ff', '#00e676'][Math.floor(Math.random() * 5)];
+                container.appendChild(p);
+            }
+        }
+
+        function handleGoogleLogin() {
+            state.loggedIn = true;
+            state.userName = 'Rahul Sharma';
+            state.userEmail = 'rahul.sharma@gmail.com';
+            saveState();
+            showClassSelection();
+        }
+
+        function quickLogin() {
+            state.loggedIn = true;
+            state.userName = 'Guest Student';
+            state.userEmail = 'guest@studyscreen.com';
+            saveState();
+            showClassSelection();
+        }
+
+        function logout() {
+            state.loggedIn = false;
+            stopLabAnimation();
+            saveState();
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('classSelectPage').classList.remove('active');
+            document.getElementById('streamSelectPage').classList.remove('active');
+            document.getElementById('dashboard').classList.remove('active');
+        }
+
+        function showClassSelection() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('classSelectPage').classList.add('active');
+            document.getElementById('streamSelectPage').classList.remove('active');
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('btnToStream').disabled = true;
+            document.getElementById('setupClassLabel').textContent = 'None';
+            document.querySelectorAll('#classSelectPage .select-card').forEach(c => c.classList.remove('selected'));
+        }
+
+        function selectClass(val, el) {
+            state.selectedClass = val;
+            document.querySelectorAll('#classSelectPage .select-card').forEach(c => c.classList.remove('selected'));
+            if (el) el.classList.add('selected');
+            document.getElementById('setupClassLabel').textContent = 'Class ' + val;
+            document.getElementById('btnToStream').disabled = false;
+            saveState();
+        }
+
+        function goToStreamSelection() {
+            if (!state.selectedClass) return;
+            if (state.selectedClass === '10') {
+                state.selectedStream = 'all';
+                saveState();
+                goToDashboard();
+            } else {
+                document.getElementById('streamClassLabel').textContent = state.selectedClass;
+                document.getElementById('classSelectPage').classList.remove('active');
+                document.getElementById('streamSelectPage').classList.add('active');
+                document.getElementById('btnToDashboard').disabled = true;
+                document.getElementById('setupStreamLabel').textContent = 'None';
+                document.querySelectorAll('#streamGrid .select-card').forEach(c => c.classList.remove('selected'));
+            }
+        }
+
+        function selectStream(val, el) {
+            state.selectedStream = val;
+            document.querySelectorAll('#streamGrid .select-card').forEach(c => c.classList.remove('selected'));
+            if (el) el.classList.add('selected');
+            const names = { science: 'Science', commerce: 'Commerce', arts: 'Arts' };
+            document.getElementById('setupStreamLabel').textContent = names[val] || val;
+            document.getElementById('btnToDashboard').disabled = false;
+            saveState();
+        }
+
+        function goToDashboard() {
+            if (!state.selectedStream) return;
+            document.getElementById('classSelectPage').classList.remove('active');
+            document.getElementById('streamSelectPage').classList.remove('active');
+            document.getElementById('dashboard').classList.add('active');
+            updateAllUI();
+            loadQuestionsForStream();
+            buildNotesSubjectSelector();
+            switchTab('tab-questions');
+        }
+
+        function updateAllUI() {
+            document.getElementById('userNameDisplay').textContent = state.userName;
+            document.getElementById('userAvatar').textContent = state.userName.charAt(0).toUpperCase();
+            document.getElementById('totalSolved').textContent = state.totalCorrect + ' Solved';
+            document.getElementById('headerClass').textContent = state.selectedClass || '?';
+            const streamNames = { all: 'All', science: 'Science', commerce: 'Commerce', arts: 'Arts' };
+            document.getElementById('headerStream').textContent = state.selectedStream ? '| ' + (streamNames[state.selectedStream] || state.selectedStream) : '';
+            const rank = getRank(state.totalCorrect);
+            document.getElementById('rankBadge').textContent = rank.emoji + ' ' + rank.name;
+            document.getElementById('rankBadge').className = 'rank-badge ' + rank.cls;
+            document.getElementById('progressText').textContent = state.totalCorrect + ' / 500';
+            document.getElementById('progressFill').style.width = Math.min(100, (state.totalCorrect / 500) * 100) + '%';
+        }
+
+        function getRank(total) {
+            if (total >= 500) return { name: 'Grandmaster', cls: 'rank-grandmaster', emoji: '👑' };
+            if (total >= 400) return { name: 'Heroic', cls: 'rank-heroic', emoji: '💗' };
+            if (total >= 300) return { name: 'Diamond', cls: 'rank-diamond', emoji: '💎' };
+            if (total >= 200) return { name: 'Platinum', cls: 'rank-platinum', emoji: '🔵' };
+            if (total >= 100) return { name: 'Gold', cls: 'rank-gold', emoji: '🟡' };
+            if (total >= 50) return { name: 'Silver', cls: 'rank-silver', emoji: '⚪' };
+            if (total >= 10) return { name: 'Bronze', cls: 'rank-bronze', emoji: '🟤' };
+            return { name: 'Beginner', cls: 'rank-bronze', emoji: '⬜' };
+        }
+
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            const target = document.getElementById(tabId);
+            if (target) target.classList.remove('hidden');
+            const navBtn = document.querySelector(`[data-tab="${tabId}"]`);
+            if (navBtn) navBtn.classList.add('active');
+            if (tabId === 'tab-questions') loadQuestionsForStream();
+            if (tabId === 'tab-notes') buildNotesSubjectSelector();
+            if (tabId === 'tab-course' && state.targetCourse) showCourseContent();
+            if (tabId === 'tab-lab' && state.labActiveExperiment) startLabExperiment(state.labActiveExperiment);
+            else if (tabId !== 'tab-lab') stopLabAnimation();
+        }
+
+        document.getElementById('navTabs').addEventListener('click', function(e) {
+            if (e.target.classList.contains('nav-tab')) switchTab(e.target.dataset.tab);
+        });
+
+        // ==================== QUESTIONS ====================
+        function getQuestionsForStream() {
+            const cls = state.selectedClass;
+            const stream = state.selectedStream;
+            const pools = {
+                '10': [
+                    { q: 'Chemical formula of water?', opts: ['CO2', 'H2O', 'NaCl', 'O2'], ans: 1, exp: 'H₂O' },
+                    { q: 'Solve: 3x+7=22, x=?', opts: ['3', '5', '7', '15'], ans: 1, exp: '3x=15→x=5' },
+                    { q: 'First PM of India?', opts: ['Gandhi', 'Nehru', 'Patel', 'Ambedkar'], ans: 1, exp: 'Nehru' },
+                    { q: '15% of 200?', opts: ['15', '20', '30', '45'], ans: 2, exp: '200×0.15=30' },
+                    { q: 'sin(90°)=?', opts: ['0', '0.5', '1', '-1'], ans: 2, exp: 'sin90°=1' },
+                    { q: 'Unit of force?', opts: ['Joule', 'Newton', 'Watt', 'Pascal'], ans: 1, exp: 'Newton' },
+                    { q: 'Largest planet?', opts: ['Earth', 'Mars', 'Jupiter', 'Venus'], ans: 2, exp: 'Jupiter' },
+                    { q: 'pH of pure water?', opts: ['0', '5', '7', '14'], ans: 2, exp: 'pH=7 neutral' },
+                ],
+                '11_science': [
+                    { q: 'Derivative of x³?', opts: ['3x', '3x²', 'x²', '3x³'], ans: 1, exp: 'd/dx(x³)=3x²' },
+                    { q: 'Newton first law?', opts: ['F=ma', 'Inertia', 'Action-Reaction', 'Gravity'], ans: 1, exp: 'Inertia' },
+                    { q: 'Atomic number of Carbon?', opts: ['4', '6', '8', '12'], ans: 1, exp: 'C=6' },
+                    { q: 'sin(30°)=?', opts: ['0', '0.5', '1', '√3/2'], ans: 1, exp: '0.5' },
+                    { q: 'Unit of energy?', opts: ['Watt', 'Joule', 'Newton', 'Volt'], ans: 1, exp: 'Joule' },
+                ],
+                '12_science': [
+                    { q: '∫2x dx=?', opts: ['x²', 'x²+C', '2x²+C', 'x+C'], ans: 1, exp: 'x²+C' },
+                    { q: 'Coulomb\'s law for?', opts: ['Masses', 'Charges', 'Magnets', 'Wires'], ans: 1, exp: 'Charges' },
+                    { q: 'e⁰=?', opts: ['0', '1', 'e', 'undefined'], ans: 1, exp: 'e⁰=1' },
+                    { q: 'Noble gas?', opts: ['O₂', 'N₂', 'He', 'H₂'], ans: 2, exp: 'Helium' },
+                ],
+            };
+            const key = cls === '10' ? '10' : `${cls}_${stream}`;
+            return pools[key] || pools['10'] || [{ q: '2+2=?', opts: ['3', '4', '5', '6'], ans: 1, exp: '4' }];
+        }
+
+        function loadQuestionsForStream() {
+            const pool = getQuestionsForStream();
+            state._questionPool = pool;
+            state.currentQIndex = 0;
+            renderQuestion();
+            renderQuestionNav();
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('questionContainer');
+            const pool = state._questionPool || [];
+            if (!pool.length) { container.innerHTML = '<p>No questions available.</p>'; return; }
+            const idx = state.currentQIndex % pool.length;
+            const q = pool[idx];
+            const answered = state.questionsAnswered[`${state.selectedClass}_${state.selectedStream}_${idx}`];
+            container.innerHTML = `<div class="question-box">
+              <p class="q-text"><strong>Q${idx+1}:</strong> ${q.q}</p>
+              ${q.opts.map((opt, i) => `<button class="option-btn ${answered===i ? (i===q.ans?'correct':'wrong') : ''}" onclick="answerQuestion(${idx},${i})" ${answered!==undefined?'disabled':''}>${String.fromCharCode(65+i)}) ${opt}</button>`).join('')}
+              ${answered!==undefined ? `<p class="feedback" style="color:${answered===q.ans?'var(--green)':'var(--red)'}">${answered===q.ans?'✅ Correct!':'❌ Wrong!'} ${q.exp}</p>` : ''}
+            </div>`;
+        }
+
+        function renderQuestionNav() {
+            const nav = document.getElementById('questionNav');
+            const pool = state._questionPool || [];
+            nav.innerHTML = '';
+            pool.forEach((q, i) => {
+                const btn = document.createElement('button');
+                btn.textContent = i + 1;
+                btn.style.cssText = 'padding:8px 14px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-weight:600;';
+                const answered = state.questionsAnswered[`${state.selectedClass}_${state.selectedStream}_${i}`];
+                if (answered !== undefined) {
+                    btn.style.background = answered === q.ans ? '#0a3020' : '#301020';
+                    btn.style.borderColor = answered === q.ans ? 'var(--green)' : 'var(--red)';
+                    btn.style.color = answered === q.ans ? 'var(--green)' : 'var(--red)';
+                }
+                if (i === state.currentQIndex) btn.style.boxShadow = '0 0 12px var(--accent)';
+                btn.onclick = () => { state.currentQIndex = i;
+                    renderQuestion();
+                    renderQuestionNav(); };
+                nav.appendChild(btn);
+            });
+        }
+
+        function answerQuestion(idx, chosen) {
+            const pool = state._questionPool || [];
+            const q = pool[idx];
+            const key = `${state.selectedClass}_${state.selectedStream}_${idx}`;
+            if (state.questionsAnswered[key] !== undefined) return;
+            state.questionsAnswered[key] = chosen;
+            if (chosen === q.ans) state.totalCorrect++;
+            saveState();
+            updateAllUI();
+            renderQuestion();
+            renderQuestionNav();
+        }
+
+        // ==================== DEEP NOTES SYSTEM ====================
+        function getSubjectsForStream() {
+            const cls = state.selectedClass;
+            const stream = state.selectedStream;
+            if (cls === '10') return ['Mathematics', 'Science (Physics)', 'Science (Chemistry)', 'Science (Biology)', 'Social Science', 'English'];
+            if (stream === 'science') return ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+            if (stream === 'commerce') return ['Accountancy', 'Business Studies', 'Economics', 'Mathematics'];
+            if (stream === 'arts') return ['History', 'Geography', 'Political Science', 'Economics', 'English'];
+            return [];
+        }
+
+        function getChaptersForSubject(subject) {
+            const chapters = {
+                'Physics': ['Kinematics', 'Laws of Motion', 'Work Energy Power', 'Rotational Motion', 'Gravitation', 'Thermodynamics', 'Electrostatics', 'Current Electricity', 'Magnetism', 'Optics', 'Modern Physics', 'Semiconductors'],
+                'Chemistry': ['Atomic Structure', 'Chemical Bonding', 'Thermochemistry', 'Equilibrium', 'Redox Reactions', 'Organic Chemistry Basics', 'Hydrocarbons', 'Alcohols Phenols Ethers', 'Aldehydes Ketones', 'Polymers', 'Biomolecules'],
+                'Mathematics': ['Sets Relations', 'Trigonometry', 'Complex Numbers', 'Quadratic Equations', 'Permutations Combinations', 'Binomial Theorem', 'Sequences Series', 'Limits', 'Differentiation', 'Integration', 'Differential Equations', 'Probability', 'Vectors', '3D Geometry'],
+                'Biology': ['Cell Biology', 'Genetics', 'Human Physiology', 'Plant Physiology', 'Ecology', 'Evolution', 'Biotechnology', 'Reproduction'],
+                'Accountancy': ['Basic Accounting', 'Journal Ledger', 'Trial Balance', 'Depreciation', 'Financial Statements', 'Ratio Analysis'],
+                'Business Studies': ['Nature of Business', 'Forms of Organization', 'Business Services', 'E-Business', 'Social Responsibility'],
+                'Economics': ['Demand Supply', 'Consumer Equilibrium', 'Production Cost', 'Market Structures', 'National Income', 'Banking', 'Government Budget'],
+                'History': ['Ancient India', 'Medieval India', 'Modern India', 'World History', 'Post-Independence'],
+                'Geography': ['Physical Geography', 'Climate', 'Indian Geography', 'Human Geography', 'Resources'],
+                'Political Science': ['Constitution', 'Fundamental Rights', 'Government Structure', 'Federalism', 'International Relations'],
+                'English': ['Grammar Basics', 'Tenses', 'Active Passive', 'Writing Skills', 'Reading Comprehension', 'Literature'],
+                'Science (Physics)': ['Light', 'Electricity', 'Magnetism', 'Sources of Energy', 'Force Motion'],
+                'Science (Chemistry)': ['Chemical Reactions', 'Acids Bases Salts', 'Metals Non-metals', 'Carbon Compounds', 'Periodic Table'],
+                'Science (Biology)': ['Life Processes', 'Control Coordination', 'Reproduction', 'Heredity Evolution', 'Environment'],
+                'Social Science': ['History', 'Geography', 'Civics', 'Economics', 'Disaster Management'],
+            };
+            return chapters[subject] || ['Chapter 1', 'Chapter 2', 'Chapter 3'];
+        }
+
+        function getNotesContent(subject, chapter) {
+            const key = `${subject}|${chapter}`;
+            const notesDB = {
+                'Physics|Kinematics': `📒 Physics - Kinematics (गति विज्ञान)\n${'═'.repeat(50)}\n\n📄 PAGE 1: BASIC CONCEPTS\nKinematics, motion ka वो branch है जिसमें बिना force के motion का study किया जाता है।\n\nKey Quantities:\n• Distance (दूरी): Scalar, actual path length\n• Displacement (विस्थापन): Vector, shortest distance\n• Speed = Distance/Time\n• Velocity = Displacement/Time\n\n📄 PAGE 2: EQUATIONS OF MOTION\n• v = u + at\n• s = ut + ½at²\n• v² = u² + 2as\n\nजहाँ:\nu = initial velocity\nv = final velocity\na = acceleration\ns = displacement\nt = time\n\n📄 PAGE 3: GRAPHICAL ANALYSIS\n• Distance-Time graph: Slope = speed\n• Velocity-Time graph: Slope = acceleration, Area = displacement\n\n📄 PAGE 4: RELATIVE VELOCITY\n• v_AB = v_A - v_B\n• Same direction: subtract\n• Opposite direction: add\n\n📄 PAGE 5: PROJECTILE MOTION\n• Range R = u²sin(2θ)/g\n• Max Height H = u²sin²θ/(2g)\n• Time of flight T = 2u sinθ/g\n• 45° gives maximum range!`,
+
+                'Physics|Laws of Motion': `📒 Physics - Laws of Motion (न्यूटन के नियम)\n${'═'.repeat(50)}\n\n📄 PAGE 1: NEWTON'S FIRST LAW (Law of Inertia)\n• Body अपनी state of rest या uniform motion में रहता है जब तक external force न लगे।\n• Inertia: Body का वो property जो change को resist करता है\n• Mass = Measure of Inertia\n\n📄 PAGE 2: NEWTON'S SECOND LAW\n• F = ma\n• Force = mass × acceleration\n• SI Unit: Newton (N) = kg·m/s²\n• Momentum p = mv, F = dp/dt\n\n📄 PAGE 3: NEWTON'S THIRD LAW\n• Every action has equal and opposite reaction\n• Forces always act on DIFFERENT bodies\n• Examples: Rocket propulsion, walking, swimming\n\n📄 PAGE 4: FREE BODY DIAGRAM (FBD)\n• सभी forces को diagram में show करें\n• Weight (mg), Normal (N), Tension (T), Friction (f)\n• Resolve forces in x and y directions\n\n📄 PAGE 5: FRICTION\n• Static friction: f_s ≤ μ_s·N\n• Kinetic friction: f_k = μ_k·N\n• Angle of repose: tan θ = μ\n• Applications: Brakes, walking, belt drives`,
+
+                'Chemistry|Atomic Structure': `📒 Chemistry - Atomic Structure (परमाणु संरचना)\n${'═'.repeat(50)}\n\n📄 PAGE 1: BASIC CONCEPTS\n• Atom: Smallest unit of matter\n• Proton (+1), Neutron (0), Electron (-1)\n• Atomic Number (Z) = Number of protons\n• Mass Number (A) = Protons + Neutrons\n• Isotopes: Same Z, different A (e.g., ¹²C, ¹⁴C)\n\n📄 PAGE 2: BOHR'S MODEL\n• Electrons in fixed orbits with definite energy\n• Angular momentum: mvr = nh/2π\n• Energy of nth orbit: E_n = -13.6/n² eV\n• Radius: r_n = 0.529 × n² Å\n\n📄 PAGE 3: QUANTUM NUMBERS\n• Principal (n): Shell, n=1,2,3...\n• Azimuthal (l): Subshell, l=0 to n-1 (s,p,d,f)\n• Magnetic (m_l): Orbital orientation, -l to +l\n• Spin (m_s): +½ or -½\n\n📄 PAGE 4: ELECTRON CONFIGURATION\n• Aufbau Principle: Fill lowest energy first\n• Pauli Exclusion: No two e⁻ have same 4 quantum numbers\n• Hund's Rule: Degenerate orbitals fill singly first\n• Example: Fe (Z=26): [Ar]4s²3d⁶\n\n📄 PAGE 5: PERIODIC TRENDS\n• Atomic radius ↓ across period, ↑ down group\n• Ionization energy ↑ across, ↓ down\n• Electron affinity ↑ across, ↓ down\n• Electronegativity: F > O > N > Cl...`,
+
+                'Mathematics|Differentiation': `📒 Mathematics - Differentiation (अवकलन)\n${'═'.repeat(50)}\n\n📄 PAGE 1: DEFINITION\nf'(x) = lim[h→0] (f(x+h) - f(x)) / h\nDifferentiation rate of change को measure करता है।\n\n📄 PAGE 2: BASIC RULES\n• Power Rule: d/dx(xⁿ) = n·xⁿ⁻¹\n• Constant: d/dx(c) = 0\n• Sum: d/dx(u+v) = du/dx + dv/dx\n• Product: d/dx(uv) = u·dv/dx + v·du/dx\n• Quotient: d/dx(u/v) = (v·du/dx - u·dv/dx)/v²\n• Chain: d/dx(f(g(x))) = f'(g(x))·g'(x)\n\n📄 PAGE 3: STANDARD DERIVATIVES\n• d/dx(sin x) = cos x\n• d/dx(cos x) = -sin x\n• d/dx(tan x) = sec²x\n• d/dx(eˣ) = eˣ\n• d/dx(ln x) = 1/x\n• d/dx(aˣ) = aˣ·ln a\n\n📄 PAGE 4: APPLICATIONS\n• Tangent slope = f'(x₀)\n• Normal slope = -1/f'(x₀)\n• Increasing: f'(x) > 0\n• Decreasing: f'(x) < 0\n• Max/Min: f'(x)=0, check f''(x)\n\n📄 PAGE 5: HIGHER ORDER DERIVATIVES\n• f''(x) = d²y/dx²\n• Velocity v = dx/dt\n• Acceleration a = dv/dt = d²x/dt²\n• JEE Main में 3-4 questions हर साल!`,
+
+                'Mathematics|Integration': `📒 Mathematics - Integration (समाकलन)\n${'═'.repeat(50)}\n\n📄 PAGE 1: INDEFINITE INTEGRALS\n∫f(x)dx = F(x) + C\nIntegration, differentiation का reverse है।\n\n📄 PAGE 2: BASIC FORMULAS\n• ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n≠-1)\n• ∫1/x dx = ln|x| + C\n• ∫eˣ dx = eˣ + C\n• ∫sin x dx = -cos x + C\n• ∫cos x dx = sin x + C\n• ∫sec²x dx = tan x + C\n\n📄 PAGE 3: METHODS OF INTEGRATION\n• Substitution: Let u = g(x)\n• By Parts: ∫u dv = uv - ∫v du\n• Partial Fractions\n• Trigonometric substitutions\n\n📄 PAGE 4: DEFINITE INTEGRALS\n∫ₐᵇ f(x)dx = F(b) - F(a)\n• Area under curve = definite integral\n• Properties: ∫ₐᵇ = -∫ᵇₐ\n\n📄 PAGE 5: APPLICATIONS\n• Area bounded by curves\n• Volume of revolution\n• Work done = ∫F·dx\n• JEE में बहुत important topic!`,
+
+                'Biology|Cell Biology': `📒 Biology - Cell Biology (कोशिका विज्ञान)\n${'═'.repeat(50)}\n\n📄 PAGE 1: CELL THEORY\n• All living things are made of cells\n• Cell is basic unit of life\n• All cells come from pre-existing cells\n• Discovered by Robert Hooke (1665)\n\n📄 PAGE 2: CELL ORGANELLES\n• Nucleus: Genetic material (DNA)\n• Mitochondria: ATP production (Powerhouse)\n• ER: Protein & lipid synthesis\n• Golgi body: Packaging & secretion\n• Ribosomes: Protein synthesis\n• Lysosomes: Digestive enzymes\n\n📄 PAGE 3: CELL MEMBRANE\n• Phospholipid bilayer\n• Fluid Mosaic Model (Singer & Nicolson)\n• Selectively permeable\n• Transport: Passive (diffusion) & Active (ATP)\n\n📄 PAGE 4: CELL DIVISION - MITOSIS\n• Prophase → Metaphase → Anaphase → Telophase\n• 2n → 2n (diploid to diploid)\n• Somatic cells divide by mitosis\n• Growth, repair, asexual reproduction\n\n📄 PAGE 5: CELL DIVISION - MEIOSIS\n• Meiosis I & Meiosis II\n• 2n → n (diploid to haploid)\n• Crossing over in Prophase I\n• Gamete formation\n• NEET में हर साल 2-3 questions!`,
+            };
+            if (notesDB[key]) return notesDB[key];
+            return `📒 ${subject} - ${chapter}\n${'═'.repeat(50)}\n\n📄 DETAILED NOTES\n\nDetailed notes for ${chapter} under ${subject} are being compiled.\n\nKey points for this chapter:\n• All fundamental concepts covered\n• Important formulas and definitions\n• Exam-oriented approach\n• Previous year question patterns\n\nCheck back for the complete 5-page notes!`;
+        }
+
+        function buildNotesSubjectSelector() {
+            const container = document.getElementById('notesSubjectSelect');
+            const subjects = getSubjectsForStream();
+            container.innerHTML = subjects.map(s => `<button class="select-card" onclick="selectNotesSubject('${s}',this)"><span class="icon">📖</span>${s}</button>`).join('');
+            document.getElementById('notesChapterList').innerHTML = '';
+            document.getElementById('notesContent').innerHTML = '<p style="color:var(--text2)">Select a subject above to view chapters.</p>';
+        }
+
+        function selectNotesSubject(subject, el) {
+            state.notesSubject = subject;
+            state.notesChapter = null;
+            document.querySelectorAll('#notesSubjectSelect .select-card').forEach(c => c.classList.remove('selected'));
+            if (el) el.classList.add('selected');
+            const chapters = getChaptersForSubject(subject);
+            const chapterList = document.getElementById('notesChapterList');
+            chapterList.innerHTML = chapters.map(ch => `<div class="chapter-item" onclick="selectNotesChapter('${ch}',this)">📄 ${ch}</div>`).join('');
+            document.getElementById('notesContent').innerHTML = '<p style="color:var(--text2)">Select a chapter to view detailed notes.</p>';
+        }
+
+        function selectNotesChapter(chapter, el) {
+            state.notesChapter = chapter;
+            document.querySelectorAll('#notesChapterList .chapter-item').forEach(c => c.style.borderColor = 'var(--border)');
+            if (el) el.style.borderColor = 'var(--accent)';
+            const content = getNotesContent(state.notesSubject, chapter);
+            document.getElementById('notesContent').innerHTML = content.replace(/\n/g, '<br>').replace(/📄/g, '<h4>📄').replace(/PAGE \d:/g, '</h4>');
+        }
+
+        // ==================== COURSE PREP (IIT-JEE, NEET, UPSC, IAT) ====================
+        function selectTargetCourse(course, el) {
+            state.targetCourse = course;
+            state.currentCourseTab = 'overview';
+            document.querySelectorAll('#courseSelectionGrid .select-card').forEach(c => c.classList.remove('selected'));
+            if (el) el.classList.add('selected');
+            document.getElementById('courseContent').classList.remove('hidden');
+            document.querySelectorAll('#courseTabs .pyq-tab').forEach(t => t.classList.remove('active'));
+            const overviewTab = document.querySelector('#courseTabs [data-ctab="overview"]');
+            if (overviewTab) overviewTab.classList.add('active');
+            saveState();
+            showCourseContent();
+        }
+
+        function showCourseContent() {
+            if (!state.targetCourse) return;
+            const course = state.targetCourse;
+            const tab = state.currentCourseTab || 'overview';
+            document.querySelectorAll('#courseTabs .pyq-tab').forEach(t => t.classList.remove('active'));
+            const activeTab = document.querySelector(`#courseTabs [data-ctab="${tab}"]`);
+            if (activeTab) activeTab.classList.add('active');
+            const content = getCourseContent(course, tab);
+            document.getElementById('courseDetailContent').innerHTML = content;
+        }
+
+        document.getElementById('courseTabs').addEventListener('click', function(e) {
+            if (e.target.classList.contains('pyq-tab')) {
+                state.currentCourseTab = e.target.dataset.ctab;
+                showCourseContent();
+            }
+        });
+
+        function getCourseContent(course, tab) {
+            const contentDB = {
+                'IITJEE': {
+                    overview: `🏗️ <b>IIT-JEE Complete Overview</b><br><br>
+<b>Exam:</b> Joint Entrance Examination<br>
+<b>Conducting Body:</b> NTA (JEE Main), IITs (JEE Advanced)<br>
+<b>Eligibility:</b> 10+2 with Physics, Chemistry, Mathematics<br>
+<b>Pattern:</b><br>
+• JEE Main: 90 Questions (30 each), 300 Marks, 3 Hours<br>
+• JEE Advanced: 2 Papers, ~360 Marks<br>
+<b>Marking:</b> +4 Correct, -1 Wrong, 0 Unattempted<br>
+<b>Colleges:</b> IITs, NITs, IIITs, GFTIs<br><br>
+🏆 <b>Rank System:</b> Top 2.5 lakh qualify for JEE Advanced`,
+
+                    syllabus: `📚 <b>IIT-JEE Syllabus</b><br><br>
+<b>Physics (Class 11):</b><br>
+• Kinematics, Laws of Motion<br>
+• Work, Energy & Power<br>
+• Rotational Motion, Gravitation<br>
+• Thermodynamics, Oscillations<br>
+• Waves<br><br>
+<b>Physics (Class 12):</b><br>
+• Electrostatics, Current Electricity<br>
+• Magnetism, EMI & AC<br>
+• Optics, Modern Physics<br>
+• Semiconductors<br><br>
+<b>Chemistry (Class 11):</b><br>
+• Atomic Structure, Bonding<br>
+• Thermodynamics, Equilibrium<br>
+• Organic Chemistry basics<br><br>
+<b>Chemistry (Class 12):</b><br>
+• Solid State, Solutions<br>
+• Electrochemistry, Kinetics<br>
+• Organic Chemistry (full)<br><br>
+<b>Mathematics (Class 11):</b><br>
+• Sets, Trigonometry, Complex Numbers<br>
+• Quadratic Equations, P&C, Binomial<br>
+• Sequences, Limits<br><br>
+<b>Mathematics (Class 12):</b><br>
+• Calculus (Differentiation & Integration)<br>
+• Differential Equations<br>
+• Vectors, 3D Geometry<br>
+• Probability`,
+
+                    pyqs: `📝 <b>Previous Year Questions (PYQs)</b><br><br>
+<b>Physics PYQ Example:</b><br>
+Q: A particle moves with v = 2t + 3. Find displacement in 4 seconds.<br>
+Ans: ∫₀⁴(2t+3)dt = [t²+3t]₀⁴ = 16+12 = 28m<br><br>
+<b>Chemistry PYQ Example:</b><br>
+Q: What is the pH of 0.01M HCl?<br>
+Ans: [H⁺]=10⁻², pH=-log(10⁻²)=2<br><br>
+<b>Mathematics PYQ Example:</b><br>
+Q: ∫₀¹ x² dx = ?<br>
+Ans: [x³/3]₀¹ = 1/3<br><br>
+<b>PYQ Sources:</b><br>
+• Arihant 40 Years JEE<br>
+• MTG Chapter-wise PYQs<br>
+• NTA Official Website<br>
+• JEE Main 2024 Papers`,
+
+                    strategy: `🎯 <b>IIT-JEE Strategy</b><br><br>
+<b>6-Month Master Plan:</b><br>
+🗓️ Month 1-2: NCERT + Basics<br>
+🗓️ Month 3-4: Advanced Problems<br>
+🗓️ Month 5-6: Mock Tests (2/week)<br><br>
+<b>Daily Schedule:</b><br>
+🌅 6-8 AM: Theory<br>
+☀️ 10-1 PM: Problem Solving<br>
+🌤️ 2-4 PM: Revision<br>
+🌙 5-8 PM: Mock/PYQs<br>
+🌃 9-10 PM: Quick revision<br><br>
+<b>Subject-wise Tips:</b><br>
+• Physics: HC Verma + PYQs<br>
+• Chemistry: NCERT is Bible<br>
+• Math: Practice 50+ problems daily<br><br>
+🔥 <b>Target:</b> 250+/300 in JEE Main`,
+
+                    books: `📚 <b>Best Books for IIT-JEE</b><br><br>
+<b>Physics:</b><br>
+• HC Verma - Concepts of Physics (Must!)<br>
+• DC Pandey (Arihant) - Chapter-wise PYQs<br>
+• Irodov - Advanced Problems<br>
+• NCERT Physics (Class 11 & 12)<br><br>
+<b>Chemistry:</b><br>
+• NCERT Chemistry - MOST IMPORTANT!<br>
+• OP Tandon - Physical & Organic<br>
+• MS Chouhan - Organic Chemistry<br>
+• JD Lee - Inorganic Chemistry<br><br>
+<b>Mathematics:</b><br>
+• RD Sharma - Theory + Practice<br>
+• Cengage Series<br>
+• Arihant (Amit M Agarwal) - Calculus<br>
+• Previous Year Papers<br><br>
+💡 NCERT + HC Verma + PYQs = Success Formula!`
+                },
+                'NEET': {
+                    overview: `🩺 <b>NEET Complete Overview</b><br><br>
+<b>Exam:</b> National Eligibility cum Entrance Test<br>
+<b>Conducting Body:</b> NTA<br>
+<b>Eligibility:</b> 10+2 with Physics, Chemistry, Biology<br>
+<b>Pattern:</b> 200 Questions (180 attempt), 720 Marks, 3 Hr 20 Min<br>
+<b>Marking:</b> +4 Correct, -1 Wrong<br>
+<b>Colleges:</b> All Medical Colleges in India<br><br>
+<b>Subjects:</b> Physics (45Q), Chemistry (45Q), Biology (90Q)`,
+
+                    syllabus: `📚 <b>NEET Syllabus Highlights</b><br><br>
+<b>Biology (50% weightage - 360 Marks):</b><br>
+• Class 11: Cell, Plant Kingdom, Animal Kingdom, Biomolecules<br>
+• Class 12: Reproduction, Genetics, Evolution, Biotechnology, Ecology<br><br>
+<b>Physics (25% - 180 Marks):</b><br>
+• Mechanics, Thermodynamics, Electrodynamics, Optics, Modern Physics<br><br>
+<b>Chemistry (25% - 180 Marks):</b><br>
+• Physical, Organic, Inorganic Chemistry<br><br>
+💡 NCERT is everything for NEET Biology!`,
+
+                    pyqs: `📝 <b>NEET PYQs</b><br><br>
+<b>Biology Example:</b><br>
+Q: Powerhouse of the cell?<br>
+A: Mitochondria<br><br>
+<b>Physics Example:</b><br>
+Q: SI unit of power?<br>
+A: Watt<br><br>
+<b>Chemistry Example:</b><br>
+Q: pH of blood?<br>
+A: 7.4 (slightly alkaline)<br><br>
+<b>Practice Sources:</b><br>
+• NEET 30 Years PYQ Book<br>
+• NCERT Exemplar<br>
+• NTA Mock Tests`,
+
+                    strategy: `🎯 <b>NEET Strategy</b><br><br>
+1. Biology = 360 marks (50%) — NCERT line-by-line<br>
+2. Chemistry = NCERT + OP Tandon<br>
+3. Physics = Formula sheet + numericals<br>
+4. Daily 50+ MCQs practice<br>
+5. Mock tests weekly<br><br>
+Target: 650+/720 for top medical colleges!`,
+
+                    books: `📚 <b>NEET Best Books</b><br><br>
+• NCERT Biology - Line by line (90% questions from NCERT!)<br>
+• Trueman's Biology<br>
+• HC Verma for Physics<br>
+• OP Tandon for Chemistry<br>
+• MTG NCERT at your Fingertips`
+                },
+                'UPSC': {
+                    overview: `🏛️ <b>UPSC Civil Services Exam</b><br><br>
+<b>3 Stages:</b> Prelims → Mains → Interview<br>
+<b>Prelims:</b> 2 Papers (GS + CSAT)<br>
+<b>Mains:</b> 9 Papers<br>
+<b>Interview:</b> 275 Marks<br><br>
+<b>Eligibility:</b> Graduate in any discipline`,
+
+                    syllabus: `📚 <b>UPSC Prelims Syllabus</b><br><br>
+• History (Ancient, Medieval, Modern)<br>
+• Geography (Physical, Indian, World)<br>
+• Polity & Governance<br>
+• Economy<br>
+• Environment & Ecology<br>
+• Science & Technology<br>
+• Current Affairs (Most Important!)`,
+
+                    pyqs: `📝 <b>UPSC PYQs</b><br><br>
+Q1: First President of India? - Dr. Rajendra Prasad<br>
+Q2: Article 14 deals with? - Right to Equality<br>
+Q3: Largest state by area? - Rajasthan<br><br>
+Practice from Vision IAS, InsightsIAS.`,
+
+                    strategy: `🎯 <b>UPSC Strategy</b><br><br>
+• 2 Years dedicated preparation<br>
+• NCERTs (6th-12th) foundation<br>
+• Current Affairs daily (The Hindu)<br>
+• Mock tests monthly<br>
+• Optional subject selection crucial`,
+
+                    books: `📚 <b>UPSC Best Books</b><br><br>
+• NCERTs (6th-12th) - All subjects<br>
+• Laxmikanth - Indian Polity<br>
+• Spectrum - Modern History<br>
+• Ramesh Singh - Indian Economy<br>
+• Shankar IAS - Environment<br>
+• The Hindu + Yojana`
+                },
+                'IAT': {
+                    overview: `🚀 <b>IAT (IISER Aptitude Test)</b><br><br>
+<b>For:</b> Admission to IISERs, IISc Bangalore<br>
+<b>Pattern:</b> 60 Questions (4 sections, 15 each)<br>
+<b>Duration:</b> 3 Hours<br>
+<b>Marking:</b> +4 Correct, -1 Wrong<br>
+<b>7 IISERs:</b> Kolkata, Pune, Mohali, Bhopal, Tirupati, Berhampur, TVM`,
+
+                    syllabus: `📚 <b>IAT Syllabus</b><br><br>
+• Biology: Cell, Genetics, Ecology<br>
+• Chemistry: Organic, Physical, Inorganic<br>
+• Mathematics: Algebra, Calculus<br>
+• Physics: Mechanics, EM, Optics<br><br>
+NCERT + JEE Main level preparation sufficient!`,
+
+                    pyqs: `📝 <b>IAT PYQs</b><br><br>
+Q: Speed of light? - 3×10⁸ m/s<br>
+Q: Laughing gas? - N₂O<br>
+Q: Oldest IISER? - Kolkata (2006)<br><br>
+Practice from official IISER website.`,
+
+                    strategy: `🎯 <b>IAT Strategy</b><br><br>
+• NCERT thoroughly<br>
+• JEE Main level Math + Physics<br>
+• NEET level Biology<br>
+• Sample papers regularly<br>
+• Focus on all 4 sections equally`,
+
+                    books: `📚 <b>IAT Best Books</b><br><br>
+• NCERT Physics, Chemistry, Biology<br>
+• HC Verma - Physics<br>
+• RD Sharma - Mathematics<br>
+• Arihant IAT Guide`
+                }
+            };
+            const courseContent = contentDB[course] || contentDB['IITJEE'];
+            return (courseContent[tab] || courseContent['overview']).replace(/\n/g, '<br>');
+        }
+
+        // ==================== ULTRA ADVANCED AI ====================
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const chatArea = document.getElementById('chatArea');
+            chatArea.innerHTML += `<div class="chat-msg user">${escapeHTML(msg)}</div>`;
+            state.chatHistory.push({ role: 'user', content: msg });
+            input.value = '';
+            chatArea.scrollTop = chatArea.scrollHeight;
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'chat-msg ai';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = '🤔 <em>Processing...</em>';
+            chatArea.appendChild(typingDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+            setTimeout(() => {
+                const el = document.getElementById('typingIndicator');
+                if (el) el.remove();
+                const response = generateUltraAIResponse(msg);
+                chatArea.innerHTML += `<div class="chat-msg ai">${response}</div>`;
+                state.chatHistory.push({ role: 'ai', content: response });
+                if (state.chatHistory.length > 30) state.chatHistory = state.chatHistory.slice(-30);
+                chatArea.scrollTop = chatArea.scrollHeight;
+            }, 500 + Math.random() * 1000);
+        }
+
+        function generateUltraAIResponse(msg) {
+            const lower = msg.toLowerCase().trim();
+            const ctx = `📚 Class ${state.selectedClass||'?'} | ${state.selectedStream||'General'} | Target: ${state.targetCourse||'None'}`;
+
+            if (/^(hello|hi|hey|namaste|नमस्ते|हैलो)/i.test(lower)) {
+                return `👋 <b>नमस्ते!</b>\n\n${ctx}\n\nमैं StudyScreen का <b>Ultra-Advanced AI</b> हूँ। मैं IIT-JEE, NEET, UPSC, IAT और school subjects में expert-level मदद कर सकता हूँ।\n\n🔹 Concept explanation\n🔹 PYQ solving\n🔹 Exam strategy\n🔹 Formula derivation\n🔹 Virtual Lab guidance\n\nबताइए, क्या मदद चाहिए? 📚✨`;
+            }
+
+            if (/thank|धन्यवाद|thanks/i.test(lower)) {
+                return `आपका स्वागत है! 😊\n\n💡 <b>Quick Tip:</b> ${['Pomodoro: 25min study, 5min break','Spaced Repetition: Day 1,7,30 revise','Feynman Technique: समझाकर सीखें','Active Recall: बिना देखे याद करें','Mock Tests weekly दें!'][Math.floor(Math.random()*5)]}\n\nHappy Learning! 🚀`;
+            }
+
+            if (/motivat|हिम्मत|fail|हार|give up/i.test(lower)) {
+                return `💪 <b>"Success is not final, failure is not fatal: it is the courage to continue that counts."</b> — Churchill\n\nहर topper ने कभी न कभी struggle किया है। फ़र्क सिर्फ इतना है — उन्होंने QUIT नहीं किया!\n\n🎯 <b>Action Plan:</b>\n1. छोटा goal set करो\n2. Complete करो\n3. खुद को appreciate करो\n4. Repeat with bigger goal\n\nआप कर सकते हैं! मैं आपके साथ हूँ। 🔥`;
+            }
+
+            if (/solve|हल|calculate|compute|find|integrate|differentiate/i.test(lower) && /[\d+\-*/^xX()]/.test(lower)) {
+                const m = msg.match(/[\d+\-*/^().xX\s]+/g);
+                if (m) {
+                    try {
+                        const expr = m.join('').replace(/\^/g, '**').replace(/x/gi, '*').replace(/\s+/g, '');
+                        if (/[\d]/.test(expr) && expr.length > 1) {
+                            return `🧮 <b>Solution:</b>\n\nExpression: ${m.join(' ')}\nResult: <b>${eval(expr)}</b>\n\nBODMAS: Brackets→Orders→Division→Multiplication→Addition→Subtraction\n\nकोई और problem?`;
+                        }
+                    } catch (e) {}
+                }
+            }
+
+            if (/iit|jee|iitjee/i.test(lower)) {
+                if (/syllabus|pattern/i.test(lower)) return getCourseContent('IITJEE', 'syllabus').replace(/<br>/g, '\n');
+                if (/book/i.test(lower)) return getCourseContent('IITJEE', 'books').replace(/<br>/g, '\n');
+                if (/strategy|plan/i.test(lower)) return getCourseContent('IITJEE', 'strategy').replace(/<br>/g, '\n');
+                if (/pyq|previous/i.test(lower)) return getCourseContent('IITJEE', 'pyqs').replace(/<br>/g, '\n');
+                return getCourseContent('IITJEE', 'overview').replace(/<br>/g, '\n');
+            }
+            if (/neet|नीट|medical/i.test(lower)) {
+                return getCourseContent('NEET', 'overview').replace(/<br>/g, '\n') + '\n\nकिस topic पर detail चाहिए?';
+            }
+            if (/upsc|यूपीएससी|ias/i.test(lower)) {
+                return getCourseContent('UPSC', 'overview').replace(/<br>/g, '\n') + '\n\nकिस subject की तैयारी करनी है?';
+            }
+            if (/iat|iiser/i.test(lower)) {
+                return getCourseContent('IAT', 'overview').replace(/<br>/g, '\n') + '\n\nIISERs के बारे में और जानना है?';
+            }
+
+            if (/physics|फिजिक्स/i.test(lower)) {
+                return `⚛️ <b>Physics Expert</b>\n\n${ctx}\n\nKey topics for you:\n• Kinematics, Laws of Motion\n• Work Energy Power\n• Electrostatics & Current\n• Optics, Modern Physics\n\nकिस chapter की detail चाहिए? Concept, numericals, या PYQs?`;
+            }
+            if (/chemistry|केमिस्ट्री/i.test(lower)) {
+                return `🧪 <b>Chemistry Expert</b>\n\n${ctx}\n\n• Organic: SN1, SN2, Named Reactions\n• Physical: Thermodynamics, Equilibrium\n• Inorganic: Periodic Table, Bonding\n\nकिस topic पर focus करना है?`;
+            }
+            if (/math|गणित/i.test(lower)) {
+                return `📐 <b>Mathematics Expert</b>\n\n${ctx}\n\n• Calculus (Differentiation & Integration)\n• Algebra, Trigonometry\n• Vectors, 3D Geometry\n• Probability\n\nकोई specific problem solve करनी है?`;
+            }
+            if (/biology|बायोलॉजी/i.test(lower)) {
+                return `🧬 <b>Biology Expert</b>\n\n${ctx}\n\n• Cell Biology, Genetics\n• Human Physiology\n• Plant Physiology, Ecology\n• Biotechnology, Evolution\n\nNEET के लिए NCERT is everything!`;
+            }
+
+            if (/study tip|पढ़ाई|technique|strategy|plan|routine/i.test(lower)) {
+                return `📅 <b>Study Plan</b>\n\n<b>Daily Routine:</b>\n🌅 6-8 AM: Tough subject\n☀️ 10-1 PM: Problem solving\n🌤️ 2-4 PM: Theory & Notes\n🌙 5-8 PM: Revision + Mock\n🌃 9-10 PM: Quick revision\n😴 10:30 PM: Sleep 7-8 hrs\n\n<b>Techniques:</b>\n• Pomodoro: 25/5\n• Spaced Repetition\n• Feynman: समझाकर सीखें\n• Active Recall\n\nकिस exam की तैयारी कर रहे हैं? Specific plan बनाऊँ?`;
+            }
+
+            if (/lab|experiment|प्रयोग|virtual/i.test(lower)) {
+                return `🔬 <b>Virtual Lab</b>\n\nAvailable experiments:\n⚡ Photoelectric Effect\n🌊 Wave Interference\n🎯 Projectile Motion\n🕰️ Simple Pendulum\n🧪 Acid-Base Titration\n🔋 Electrolysis\n\n"🔬 Virtual Lab" tab में जाएं!`;
+            }
+
+            return `🤔 <b>आपने पूछा: "${msg}"</b>\n\n${ctx}\n\nमैं मदद कर सकता हूँ:\n🔹 Concept समझाने में\n🔹 Problem solve करने में\n🔹 PYQs practice में\n🔹 Exam strategy में\n🔹 Notes provide करने में\n\nथोड़ा और specific बताइए — मैं पूरी depth में समझाऊँगा! 😊\n\n💡 <b>Tip:</b> ${['NCERT is the foundation for all exams','Practice 50+ MCQs daily','Formula sheet बनाएं और रोज़ revise करें','Mock tests से timing improve होती है','Consistency beats intensity!'][Math.floor(Math.random()*5)]}`;
+        }
+
+        function escapeHTML(str) { const d = document.createElement('div');
+            d.textContent = str; return d.innerHTML; }
+
+        // ==================== CALCULATOR ====================
+        function calcInput(val) {
+            if (state.calcExpression === '0' && !isNaN(val)) state.calcExpression = '';
+            if (val === 'PI') state.calcExpression += 'Math.PI';
+            else if (val === 'sqrt(') state.calcExpression += 'Math.sqrt(';
+            else if (val === 'log(') state.calcExpression += 'Math.log10(';
+            else if (val === 'sin(') state.calcExpression += 'Math.sin(';
+            else if (val === 'cos(') state.calcExpression += 'Math.cos(';
+            else if (val === 'tan(') state.calcExpression += 'Math.tan(';
+            else state.calcExpression += val;
+            document.getElementById('calcDisplay').textContent = state.calcExpression.replace(/\*\*/g, '^').replace(/Math\./g, '') || '0';
+        }
+
+        function calcClear() { state.calcExpression = '';
+            document.getElementById('calcDisplay').textContent = '0'; }
+
+        function calcEvaluate() {
+            try {
+                let expr = state.calcExpression;
+                const open = (expr.match(/\(/g) || []).length;
+                const close = (expr.match(/\)/g) || []).length;
+                for (let i = 0; i < open - close; i++) expr += ')';
+                const result = eval(expr);
+                document.getElementById('calcDisplay').textContent = Number.isFinite(result) ? Number(result.toFixed(10)) : 'Error';
+                state.calcExpression = String(result);
+            } catch (e) { document.getElementById('calcDisplay').textContent = 'Error';
+                state.calcExpression = ''; }
+        }
+
+        // ==================== MATH GAME ====================
+        function startMathGame(cat) {
+            state.mathGameCategory = cat;
+            state.mathScore = 0;
+            state.mathStreak = 0;
+            document.getElementById('mathGameArea').classList.remove('hidden');
+            document.getElementById('mathGameCategory').textContent = { algebra: '📐 Algebra', integration: '∫ Integration', differentiation: '∂ Differentiation', arithmetic: '➕ Arithmetic' }[cat] || cat;
+            document.getElementById('mathScore').textContent = '0';
+            document.getElementById('mathStreak').textContent = '0';
+            document.getElementById('mathFeedback').textContent = '';
+            newMathQuestion();
+        }
+
+        function newMathQuestion() {
+            const cat = state.mathGameCategory;
+            let q, a;
+            if (cat === 'algebra') { const x = Math.floor(Math.random() * 10) + 1,
+                    b = Math.floor(Math.random() * 20) - 10,
+                    c = Math.floor(Math.random() * 30);
+                q = `Solve: ${x}x+${b}=${c}`;
+                a = Math.round(((c - b) / x) * 100) / 100; } else if (cat === 'integration') { const n = Math.floor(Math.random() * 5) + 1;
+                q = `∫${n}x^${n-1}dx=? (coeff)`;
+                a = 1; } else if (cat === 'differentiation') { const n = Math.floor(Math.random() * 5) + 2,
+                    c = Math.floor(Math.random() * 4) + 1;
+                q = `d/dx(${c}x^${n}) at x=1=?`;
+                a = c * n; } else { const x = Math.floor(Math.random() * 50) + 10,
+                    y = Math.floor(Math.random() * 30) + 1,
+                    op = ['+', '-', '×', '÷'][Math.floor(Math.random() * 4)];
+                if (op === '+') { q = `${x}+${y}=?`;
+                    a = x + y; } else if (op === '-') { q = `${x}-${y}=?`;
+                    a = x - y; } else if (op === '×') { q = `${x}×${y}=?`;
+                    a = x * y; } else { q = `${x*y}÷${x}=?`;
+                    a = y; } }
+            state.currentMathAnswer = a;
+            document.getElementById('mathQuestion').textContent = q;
+            document.getElementById('mathAnswer').value = '';
+            document.getElementById('mathFeedback').textContent = '';
+            document.getElementById('mathAnswer').focus();
+        }
+
+        function checkMathAnswer() {
+            const ua = parseFloat(document.getElementById('mathAnswer').value.trim());
+            if (isNaN(ua)) { document.getElementById('mathFeedback').textContent = '⚠️ Enter a number!';
+                document.getElementById('mathFeedback').style.color = 'var(--orange)'; return; }
+            const correct = Math.abs(ua - state.currentMathAnswer) < 0.01;
+            if (correct) { state.mathScore++;
+                state.mathStreak++;
+                document.getElementById('mathFeedback').textContent = '✅ Correct!';
+                document.getElementById('mathFeedback').style.color = 'var(--green)';
+                state.totalCorrect++;
+                saveState();
+                updateAllUI(); } else { state.mathStreak = 0;
+                document.getElementById('mathFeedback').textContent = `❌ Wrong! Ans: ${state.currentMathAnswer}`;
+                document.getElementById('mathFeedback').style.color = 'var(--red)'; }
+            document.getElementById('mathScore').textContent = state.mathScore;
+            document.getElementById('mathStreak').textContent = state.mathStreak;
+            setTimeout(newMathQuestion, 1200);
+        }
+
+        // ==================== VIRTUAL LAB ====================
+        function stopLabAnimation() { if (state.labAnimationId) { cancelAnimationFrame(state.labAnimationId);
+                state.labAnimationId = null; } }
+
+        function startLabExperiment(exp) {
+            state.labActiveExperiment = exp;
+            document.getElementById('labExperimentContainer').classList.remove('hidden');
+            document.querySelectorAll('#labExperimentSelect .select-card').forEach(c => c.classList.remove('selected'));
+            const btn = document.querySelector(`#labExperimentSelect [onclick="startLabExperiment('${exp}')"]`);
+            if (btn) btn.classList.add('selected');
+            stopLabAnimation();
+            setupLab(exp);
+            runLab(exp);
+        }
+
+        function setupLab(exp) {
+            const d = document.getElementById('labControls');
+            d.innerHTML = '';
+            const titles = { photoelectric: '⚡ Photoelectric Effect', wave: '🌊 Wave Interference', projectile: '🎯 Projectile Motion', pendulum: '🕰️ Simple Pendulum', titration: '🧪 Acid-Base Titration', electrolysis: '🔋 Electrolysis' };
+            document.getElementById('labExperimentTitle').textContent = titles[exp] || exp;
+            state.labParams = {};
+            switch (exp) {
+                case 'photoelectric':
+                    state.labParams = { frequency: 5, intensity: 50, metal: 'sodium' };
+                    d.innerHTML = `<select id="labMetal" onchange="updateLabParam('metal',this.value)" style="padding:6px;border-radius:8px;background:var(--surface2);color:#fff;"><option value="sodium">Sodium φ=2.3eV</option><option value="zinc">Zinc φ=4.3eV</option><option value="potassium">Potassium φ=2.0eV</option><option value="copper">Copper φ=4.7eV</option></select>
+                    <div class="lab-slider-group"><label>Freq: <span id="labFreqVal">5.0</span>×10¹⁴Hz</label><input type="range" min="1" max="15" step="0.1" value="5" oninput="updateLabParam('frequency',this.value)"></div>
+                    <div class="lab-slider-group"><label>Intensity: <span id="labIntensityVal">50</span>%</label><input type="range" min="10" max="100" value="50" oninput="updateLabParam('intensity',this.value)"></div>`;
+                    break;
+                case 'wave':
+                    state.labParams = { wave1Amp: 30, wave2Amp: 30, phase: 0 };
+                    d.innerHTML = `<div class="lab-slider-group"><label>Amp1: <span id="labAmp1Val">30</span></label><input type="range" min="5" max="60" value="30" oninput="updateLabParam('wave1Amp',this.value)"></div>
+                    <div class="lab-slider-group"><label>Amp2: <span id="labAmp2Val">30</span></label><input type="range" min="5" max="60" value="30" oninput="updateLabParam('wave2Amp',this.value)"></div>
+                    <div class="lab-slider-group"><label>Phase: <span id="labPhaseVal">0</span>°</label><input type="range" min="0" max="360" value="0" oninput="updateLabParam('phase',this.value)"></div>`;
+                    break;
+                case 'projectile':
+                    state.labParams = { velocity: 60, angle: 45, gravity: 9.8 };
+                    d.innerHTML = `<div class="lab-slider-group"><label>v₀: <span id="labVelVal">60</span>m/s</label><input type="range" min="10" max="100" value="60" oninput="updateLabParam('velocity',this.value)"></div>
+                    <div class="lab-slider-group"><label>θ: <span id="labAngleVal">45</span>°</label><input type="range" min="5" max="85" value="45" oninput="updateLabParam('angle',this.value)"></div>
+                    <div class="lab-slider-group"><label>g: <span id="labGravityVal">9.8</span></label><input type="range" min="1" max="25" step="0.1" value="9.8" oninput="updateLabParam('gravity',this.value)"></div>`;
+                    break;
+                case 'pendulum':
+                    state.labParams = { length: 150, angle: 30, gravity: 9.8, time: 0 };
+                    d.innerHTML = `<div class="lab-slider-group"><label>L: <span id="labLengthVal">150</span>cm</label><input type="range" min="30" max="250" value="150" oninput="updateLabParam('length',this.value)"></div>
+                    <div class="lab-slider-group"><label>θ: <span id="labPendAngleVal">30</span>°</label><input type="range" min="5" max="60" value="30" oninput="updateLabParam('angle',this.value)"></div>`;
+                    break;
+                case 'titration':
+                    state.labParams = { acidVol: 25, baseVol: 15 };
+                    d.innerHTML = `<div class="lab-slider-group"><label>Acid: <span id="labAcidVal">25</span>mL</label><input type="range" min="5" max="50" value="25" oninput="updateLabParam('acidVol',this.value)"></div>
+                    <div class="lab-slider-group"><label>Base: <span id="labBaseVal">15</span>mL</label><input type="range" min="0" max="50" value="15" oninput="updateLabParam('baseVol',this.value)"></div>`;
+                    break;
+                case 'electrolysis':
+                    state.labParams = { voltage: 12 };
+                    d.innerHTML = `<div class="lab-slider-group"><label>V: <span id="labVoltVal">12</span>V</label><input type="range" min="2" max="24" value="12" oninput="updateLabParam('voltage',this.value)"></div>`;
+                    break;
+            }
+        }
+
+        function updateLabParam(param, value) {
+            value = parseFloat(value) || state.labParams[param];
+            state.labParams[param] = value;
+            const map = { frequency: 'labFreqVal', intensity: 'labIntensityVal', wave1Amp: 'labAmp1Val', wave2Amp: 'labAmp2Val', phase: 'labPhaseVal', velocity: 'labVelVal', angle: 'labAngleVal', gravity: 'labGravityVal', length: 'labLengthVal', acidVol: 'labAcidVal', baseVol: 'labBaseVal', voltage: 'labVoltVal' };
+            if (map[param]) document.getElementById(map[param]).textContent = value;
+            if (param === 'metal') state.labParams.metal = value;
+            if (param === 'angle' && state.labActiveExperiment === 'pendulum') { document.getElementById('labPendAngleVal').textContent = value;
+                state.labParams.time = 0; }
+            if (state.labActiveExperiment === 'pendulum' && (param === 'length' || param === 'angle')) state.labParams.time = 0;
+        }
+
+        function runLab(exp) {
+            const canvas = document.getElementById('labCanvas');
+            const ctx = canvas.getContext('2d');
+            const W = 700,
+                H = 400;
+            const ip = document.getElementById('labInfoPanel');
+
+            function drawPE() {
+                ctx.clearRect(0, 0, W, H);
+                const p = state.labParams;
+                const wf = { sodium: 2.3, zinc: 4.3, potassium: 2.0, copper: 4.7 };
+                const phi = wf[p.metal] || 2.3;
+                const e = 4.1357e-15 * p.frequency * 1e14;
+                const ke = Math.max(0, e - phi);
+                const ne = Math.floor(p.intensity / 10);
+                ctx.fillStyle = '#0a0a1a';
+                ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#808080';
+                ctx.fillRect(W * 0.6, H * 0.25, 30, H * 0.5);
+                ctx.fillStyle = p.frequency > 10 ? '#8a2be2' : p.frequency > 6 ? '#4da6ff' : '#ff8c42';
+                for (let i = 0; i < 8; i++) { const y = H * 0.3 + i * H * 0.4 / 8; const xo = (Date.now() / 50 + i * 30) % 300; if (xo < W * 0.6) { ctx.beginPath();
+                        ctx.moveTo(xo, y);
+                        ctx.lineTo(xo + 20, y);
+                        ctx.lineWidth = 3;
+                        ctx.stroke();
+                        ctx.stroke(); } }
+                if (e > phi) for (let i = 0; i < ne; i++) { const sy = H * 0.3 + Math.random() * H * 0.4; const t = (Date.now() / 1000 + i * 0.5) % 3; const ex = W * 0.65 + t * 40; const ey = sy - t * 30 * (ke / 3); if (ex < W && ey > 0) { ctx.beginPath();
+                        ctx.arc(ex, ey, 4, 0, Math.PI * 2);
+                        ctx.fillStyle = '#00e676';
+                        ctx.fill(); } }
+                ctx.fillStyle = '#fff';
+                ctx.font = '14px Segoe UI';
+                ctx.fillText(`E: ${e.toFixed(2)}eV, φ: ${phi}eV, KE: ${ke.toFixed(2)}eV`, 20, 30);
+                ip.innerHTML = `<span class="highlight">${e>phi?'✅ Emission!':'❌ No emission'}</span> | KE=${ke.toFixed(2)}eV`;
+            }
+
+            function drawWave() {
+                ctx.clearRect(0, 0, W, H);
+                ctx.fillStyle = '#0a0a1a';
+                ctx.fillRect(0, 0, W, H);
+                const p = state.labParams;
+                const cx = H / 2,
+                    a1 = p.wave1Amp || 30,
+                    a2 = p.wave2Amp || 30,
+                    ph = (p.phase || 0) * Math.PI / 180;
+                [
+                    [a1, 0, '#4da6ff'],
+                    [a2, ph, '#ff6b9d']
+                ].forEach(([a, ph, c]) => { ctx.beginPath(); for (let x = 0; x < W; x += 2) { const y = cx - a * Math.sin(x * 0.03 + ph); if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.strokeStyle = c;
+                    ctx.lineWidth = 2;
+                    ctx.stroke(); });
+                ctx.beginPath();
+                for (let x = 0; x < W; x += 2) { const y = cx - (a1 * Math.sin(x * 0.03) + a2 * Math.sin(x * 0.03 + ph)) / 2; if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+                ctx.strokeStyle = '#00e676';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ip.innerHTML = `Phase: <b>${p.phase||0}°</b> | ${(p.phase||0)<90||(p.phase||0)>270?'🔊 Constructive':'🔇 Destructive'}`;
+            }
+
+            function drawProj() {
+                ctx.clearRect(0, 0, W, H);
+                const p = state.labParams;
+                const v0 = p.velocity || 60,
+                    ang = (p.angle || 45) * Math.PI / 180,
+                    g = p.gravity || 9.8;
+                const vx = v0 * Math.cos(ang),
+                    vy0 = v0 * Math.sin(ang),
+                    gy = H - 40,
+                    mt = 2 * vy0 / g,
+                    r = vx * mt,
+                    mh = vy0 * vy0 / (2 * g);
+                ctx.fillStyle = '#0a0a1a';
+                ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = '#4da6ff';
+                ctx.setLineDash([5, 3]);
+                ctx.beginPath();
+                for (let t = 0; t <= mt; t += 0.05) { const x = vx * t * 4 + 20,
+                        y = gy - (vy0 * t - 0.5 * g * t * t) * 3; if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(Math.min(x, W), y); }
+                ctx.stroke();
+                ctx.setLineDash([]);
+                const t = (Date.now() / 1000) % (mt * 3) % mt;
+                ctx.beginPath();
+                ctx.arc(Math.min(vx * t * 4 + 20, W), gy - (vy0 * t - 0.5 * g * t * t) * 3, 10, 0, Math.PI * 2);
+                ctx.fillStyle = '#ff6b9d';
+                ctx.fill();
+                ctx.fillStyle = '#fff';
+                ctx.fillText(`R=${r.toFixed(1)}m H=${mh.toFixed(1)}m T=${mt.toFixed(2)}s`, 20, 30);
+                ip.innerHTML = `Range=<b>${r.toFixed(1)}m</b> | Max H=<b>${mh.toFixed(1)}m</b> | 45°=Max range!`;
+            }
+
+            function drawPend() {
+                ctx.clearRect(0, 0, W, H);
+                const p = state.labParams;
+                const L = p.length || 150,
+                    ma = (p.angle || 30) * Math.PI / 180,
+                    g = p.gravity || 9.8;
+                const T = 2 * Math.PI * Math.sqrt(L / 100 / g);
+                p.time = (p.time || 0) + 0.05;
+                const ca = ma * Math.cos(p.time * 2 * Math.PI / T);
+                const cx = W / 2,
+                    cy = 80,
+                    bx = cx + L * Math.sin(ca),
+                    by = cy + L * Math.cos(ca);
+                ctx.fillStyle = '#0a0a1a';
+                ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = '#aaa';
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(bx, by);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(bx, by, 20, 0, Math.PI * 2);
+                ctx.fillStyle = '#ff6b9d';
+                ctx.fill();
+                ctx.fillStyle = '#fff';
+                ctx.fillText(`T=${T.toFixed(2)}s θ=${(ca*180/Math.PI).toFixed(1)}°`, 20, 30);
+                ip.innerHTML = `T=<b>${T.toFixed(2)}s</b> | Period depends on L & g, NOT mass!`;
+            }
+
+            function drawTitr() {
+                ctx.clearRect(0, 0, W, H);
+                const p = state.labParams;
+                ctx.fillStyle = '#0a0a1a';
+                ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = '#fff';
+                ctx.strokeRect(W * 0.35, 50, 20, 250);
+                ctx.beginPath();
+                ctx.moveTo(W * 0.55, 160);
+                ctx.lineTo(W * 0.7, 300);
+                ctx.lineTo(W * 0.45, 300);
+                ctx.closePath();
+                ctx.stroke();
+                const phEst = (p.baseVol || 15) > 24 ? 10 : (p.baseVol || 15) > 20 ? 7 : 4;
+                ctx.fillStyle = phEst > 7 ? '#ff6b9d' : '#4da6ff';
+                ctx.beginPath();
+                ctx.moveTo(W * 0.55, 180);
+                ctx.lineTo(W * 0.65, 290);
+                ctx.lineTo(W * 0.48, 290);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = '#fff';
+                ctx.fillText(`pH≈${phEst}`, 20, 30);
+                ip.innerHTML = `pH≈<b>${phEst}</b> | ${phEst===7?'Neutral':phEst>7?'Basic':'Acidic'} | Equivalence at acid=base`;
+            }
+
+            function drawElec() {
+                ctx.clearRect(0, 0, W, H);
+                const p = state.labParams;
+                ctx.fillStyle = '#0a0a1a';
+                ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#333';
+                ctx.fillRect(W * 0.1, H * 0.3, 30, 60);
+                ctx.strokeStyle = '#fff';
+                ctx.strokeRect(W * 0.4, H * 0.25, W * 0.4, H * 0.45);
+                ctx.fillStyle = '#aaa';
+                ctx.fillRect(W * 0.45, H * 0.25, 8, H * 0.45);
+                ctx.fillRect(W * 0.7, H * 0.25, 8, H * 0.45);
+                const bc = Math.floor((p.voltage || 12) / 3);
+                for (let i = 0; i < bc; i++) { ctx.beginPath();
+                    ctx.arc(W * 0.45 + (Date.now() / 200 + i * 40) % 100, H * 0.3 + Math.random() * H * 0.35, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = i < bc / 2 ? '#00e676' : '#ff4444';
+                    ctx.fill(); }
+                ctx.fillStyle = '#fff';
+                ctx.fillText(`${p.voltage||12}V | 2H₂O→2H₂↑+O₂↑`, 20, 30);
+                ip.innerHTML = `<b>${p.voltage||12}V</b> | H₂ at cathode, O₂ at anode | Higher V = Faster!`;
+            }
+
+            function animate() {
+                ({ photoelectric: drawPE, wave: drawWave, projectile: drawProj, pendulum: drawPend, titration: drawTitr, electrolysis: drawElec }[exp] || drawPE)();
+                state.labAnimationId = requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // ==================== INIT ====================
+        function init() {
+            loadState();
+            createParticles();
+            if (state.loggedIn) {
+                if (state.selectedClass && state.selectedStream) {
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('classSelectPage').classList.remove('active');
+                    document.getElementById('streamSelectPage').classList.remove('active');
+                    document.getElementById('dashboard').classList.add('active');
+                    updateAllUI();
+                    loadQuestionsForStream();
+                    buildNotesSubjectSelector();
+                    if (state.targetCourse) { document.getElementById('courseContent').classList.remove('hidden');
+                        showCourseContent(); }
+                    switchTab(state.activeTab || 'tab-questions');
+                } else if (state.selectedClass) {
+                    goToStreamSelection();
+                } else {
+                    showClassSelection();
+                }
+            } else {
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('classSelectPage').classList.remove('active');
+                document.getElementById('streamSelectPage').classList.remove('active');
+                document.getElementById('dashboard').classList.remove('active');
+            }
+        }
+        init();
+
+        document.addEventListener('keydown', function(e) {
+            if (state.activeTab === 'tab-calculator' && e.key === 'Enter') { e.preventDefault();
+                calcEvaluate(); }
+        });
+
+        console.log('🚀 StudyScreen v4.0 - Ultimate Learning Platform');
+        console.log('📋 Class Selection → Stream Selection → Dashboard');
+        console.log('📒 Deep Notes: Subjects → Chapters → 5-Page Content');
+        console.log('🎯 Course Prep: IIT-JEE, NEET, UPSC, IAT with Overview, Syllabus, PYQs, Strategy, Books');
+        console.log('🤖 Ultra-Advanced AI | 🧮 Calculator | 🎮 Math Game | 🔬 Virtual Lab');
+    </script>
+</body>
+</html>
